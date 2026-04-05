@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimento, Respiração e Ampliação da Consciência | Ana Michaela</title>
+  <meta name="description" content="Um trabalho integrativo de respiração somática e movimento consciente conduzido por Ana Michaela, psicoterapeuta corporal e transpessoal com mais de 40 anos de experiência." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       TOKENS
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* Superfícies claras */
+      --white:     #FFFFFF;
+      --surface:   #F4F6FA;   /* cinza muito suave — seções alternadas */
+
+      /* Superfície escura — usado em seções-âncora */
+      --dark:      #111D3E;
+      --dark-2:    #0D1730;   /* gradiente do dark */
+      --dark-card: rgba(255,255,255,0.05);
+      --dark-line: rgba(255,255,255,0.09);
+
+      /* Texto modo claro */
+      --ink:       #111D3E;
+      --ink-mid:   #5C667A;
+      --ink-light: #9BA5BB;
+
+      /* Texto modo escuro */
+      --on-dark:       #F0F4FF;
+      --on-dark-mid:   rgba(240,244,255,0.58);
+      --on-dark-light: rgba(240,244,255,0.28);
+
+      /* Marca */
+      --blue:        #6389FF;
+      --blue-dim:    rgba(99,137,255,0.12);
+      --blue-glow:   rgba(99,137,255,0.24);
+      --green:       #00EEB2;
+      --green-dim:   rgba(0,238,178,0.10);
+
+      /* Bordas */
+      --line:    rgba(17,29,62,0.08);
+      --line-md: rgba(17,29,62,0.13);
+
+      /* Tipo */
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Outfit', system-ui, sans-serif;
+
+      /* Layout */
+      --max:  880px;
+      --snug: 640px;
+      --gx:   clamp(1.25rem, 5vw, 2.75rem);
+      --spy:  clamp(5rem, 11vw, 8rem);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ═══════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════ */
+    .r {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .r.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.17s; }
+    .d3 { transition-delay: 0.28s; }
+    .d4 { transition-delay: 0.42s; }
+
+    /* ═══════════════════════════════════════════════
+       WRAPPERS
+    ═══════════════════════════════════════════════ */
+    .w  { width: 100%; max-width: var(--max);  margin-inline: auto; padding-inline: var(--gx); position: relative; z-index: 1; }
+    .ws { width: 100%; max-width: var(--snug); margin-inline: auto; padding-inline: var(--gx); position: relative; z-index: 1; }
+
+    /* ═══════════════════════════════════════════════
+       TIPOGRAFIA SISTEMA
+    ═══════════════════════════════════════════════ */
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+    p { font-size: clamp(0.95rem, 2.2vw, 1.04rem); color: var(--ink-mid); line-height: 1.85; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--sans);
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 18px; height: 1px;
+      background: var(--blue);
+      opacity: 0.7;
+    }
+    /* Eyebrow no modo escuro */
+    .eyebrow--light {
+      color: var(--on-dark-light);
+    }
+    .eyebrow--light::before { background: var(--green); opacity: 0.8; }
+
+    /* ═══════════════════════════════════════════════
+       BOTÕES
+    ═══════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.25rem;
+      border-radius: 60px;
+      min-height: 52px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s var(--ease);
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99,137,255,0.28);
+    }
+    .btn-blue:hover {
+      background: #7a9bff;
+      box-shadow: 0 6px 32px rgba(99,137,255,0.42);
+      transform: translateY(-2px);
+    }
+    .btn-blue:active { transform: none; }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid rgba(99,137,255,0.35);
+    }
+    .btn-outline-light:hover {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+    }
+
+    /* Outline no modo escuro */
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--on-dark);
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline-dark:hover {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 480px) { .btn { width: 100%; justify-content: center; } }
+
+    /* ═══════════════════════════════════════════════
+       DIVISOR
+    ═══════════════════════════════════════════════ */
+    .divider { width: 100%; height: 1px; background: var(--line); }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      transition: background 0.45s, box-shadow 0.45s;
+    }
+    #nav.on {
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(14px) saturate(1.4);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gx);
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      padding: 0.5rem 1.15rem;
+      border: 1px solid rgba(99,137,255,0.3);
+      border-radius: 60px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .nav-cta:hover { background: var(--blue-dim); border-color: var(--blue); }
+
+    /* ═══════════════════════════════════════════════
+       1. HERO  — fundo branco puro, presença forte
+    ═══════════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-block: clamp(7rem, 18vw, 11rem);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    /* Gradiente radial suave */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(99,137,255,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 5%  90%, rgba(0,238,178,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Anel ornamental */
+    .hero-ring {
+      position: absolute;
+      top: -170px; right: -170px;
+      width: clamp(380px, 58vw, 600px);
+      height: clamp(380px, 58vw, 600px);
+      border-radius: 50%;
+      border: 1px solid rgba(99,137,255,0.09);
+      pointer-events: none;
+    }
+    .hero-ring::after {
+      content: '';
+      position: absolute; inset: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(99,137,255,0.05);
+    }
+
+    .hero-vline {
+      position: absolute;
+      left: clamp(1.5rem, 5vw, 5rem);
+      top: 22%; bottom: 22%;
+      width: 1px;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(99,137,255,0.2) 35%,
+        rgba(0,238,178,0.15) 70%,
+        transparent);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--blue-dim);
+      border: 1px solid rgba(99,137,255,0.22);
+      border-radius: 60px;
+      padding: 0.38rem 1rem 0.38rem 0.55rem;
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 2.25rem;
+    }
+    .pill-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 5px var(--green);
+      animation: blink 2.6s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    #hero h1 {
+      font-size: clamp(2.6rem, 7.5vw, 4.8rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+    }
+    #hero h1 em { font-style: italic; color: var(--blue); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+      color: var(--ink-mid);
+      max-width: 480px;
+      line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: var(--ink-light);
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      animation: bobble 2.8s ease-in-out infinite;
+    }
+    @keyframes bobble {
+      0%,100%{transform:translateX(-50%) translateY(0);opacity:.4}
+      50%{transform:translateX(-50%) translateY(7px);opacity:.85}
+    }
+
+    /* ═══════════════════════════════════════════════
+       2. IDENTIFICAÇÃO — superfície leve #F4F6FA
+    ═══════════════════════════════════════════════ */
+    #reconhece {
+      padding-block: var(--spy);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+    #reconhece::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,137,255,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .recog-head { max-width: 540px; margin-bottom: clamp(2.75rem, 7vw, 4.5rem); }
+    .recog-head h2 { font-size: clamp(2rem, 5.5vw, 3.1rem); color: var(--ink); margin-bottom: 1rem; }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(0.9rem, 2.5vw, 1.1rem);
+    }
+    @media (min-width: 580px) { .pain-grid { grid-template-columns: 1fr 1fr; } }
+
+    .pain-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(1.75rem, 5vw, 2.25rem);
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .pain-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(to right, var(--blue), var(--green));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .pain-card:hover {
+      box-shadow: 0 8px 32px rgba(99,137,255,0.11);
+      border-color: rgba(99,137,255,0.22);
+      transform: translateY(-2px);
+    }
+    .pain-card:hover::after { opacity: 1; }
+
+    .pain-num {
+      font-family: var(--serif);
+      font-size: 2rem; font-weight: 300; line-height: 1;
+      color: var(--blue); opacity: 0.22; letter-spacing: -0.04em;
+    }
+    .pain-text { font-size: clamp(0.97rem, 2.2vw, 1.05rem); color: var(--ink-mid); line-height: 1.75; }
+    .pain-text em { font-style: italic; color: var(--ink); font-family: var(--serif); }
+
+    /* ═══════════════════════════════════════════════
+       3. O TRABALHO — fundo branco, layout 2 colunas
+    ═══════════════════════════════════════════════ */
+    #trabalho {
+      padding-block: var(--spy);
+      background: var(--white);
+      position: relative; overflow: hidden;
+    }
+    #trabalho::before {
+      content: '';
+      position: absolute; top: -60px; left: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,238,178,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .trab-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: clamp(3rem, 7vw, 5rem);
+    }
+    @media (min-width: 760px) { .trab-grid { grid-template-columns: 1fr 300px; align-items: start; } }
+
+    .trab-main h2 { font-size: clamp(2rem, 5.5vw, 3.1rem); color: var(--ink); margin-bottom: 2rem; }
+
+    .trab-lead {
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 2.8vw, 1.38rem);
+      font-weight: 300; font-style: italic;
+      color: var(--ink); line-height: 1.68;
+      border-left: 2px solid var(--green);
+      padding-left: 1.4rem; margin-bottom: 2.25rem;
+    }
+    .trab-body p { margin-bottom: 1.3rem; }
+    .trab-body p:last-child { margin-bottom: 0; }
+
+    /* Card sidebar "Não é" */
+    .nao-e {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(1.75rem, 5vw, 2.25rem);
+    }
+    .nao-e-title {
+      font-size: 0.64rem; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--ink-light);
+      font-weight: 500; margin-bottom: 1.75rem;
+    }
+    .nao-e-row {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+      padding: 0.95rem 0; border-bottom: 1px solid var(--line);
+    }
+    .nao-e-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .nao-e-row:first-of-type { padding-top: 0; }
+    .nao-e-word { font-size: 0.96rem; color: var(--ink); font-weight: 400; }
+    .nao-e-tag {
+      font-size: 0.7rem; color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid rgba(0,238,178,0.18);
+      border-radius: 60px; padding: 0.22rem 0.7rem; white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════
+       4. COMO FUNCIONA — SEÇÃO ESCURA ★ âncora visual
+    ═══════════════════════════════════════════════ */
+    #funciona {
+      padding-block: var(--spy);
+      background: linear-gradient(160deg, var(--dark) 0%, var(--dark-2) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    /* Orbes de glow interno */
+    #funciona::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 450px; height: 450px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,137,255,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #funciona::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,238,178,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    #funciona h2 {
+      font-size: clamp(2rem, 5.5vw, 3.1rem);
+      color: var(--on-dark);
+      margin-bottom: clamp(2.75rem, 6vw, 4rem);
+      max-width: 480px;
+    }
+
+    /* Steps */
+    .steps { display: flex; flex-direction: column; gap: 1px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      align-items: start;
+      gap: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border: 1px solid var(--dark-line);
+      border-radius: 0;
+      background: var(--dark-card);
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    /* Arredondamento apenas nos extremos */
+    .step:first-child { border-radius: 16px 16px 0 0; }
+    .step:last-child  { border-radius: 0 0 16px 16px; }
+    .step + .step { border-top: none; }
+
+    .step::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--blue), var(--green));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .step:hover { background: rgba(255,255,255,0.07); }
+    .step:hover::before { opacity: 1; }
+
+    .step-num-wrap {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 1.5rem; font-weight: 300;
+      color: var(--blue); line-height: 1;
+    }
+    .step-body { padding-top: 0.25rem; }
+    .step-body h3 {
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+      color: var(--on-dark); margin-bottom: 0.5rem;
+    }
+    .step-body p { font-size: 0.93rem; color: var(--on-dark-mid); line-height: 1.8; }
+
+    /* Info strip em fundo escuro */
+    .info-strip {
+      margin-top: clamp(2.5rem, 6vw, 3.5rem);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--dark-line);
+      border: 1px solid var(--dark-line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    @media (min-width: 560px) { .info-strip { grid-template-columns: repeat(4, 1fr); } }
+
+    .info-cell {
+      background: var(--dark-card);
+      padding: 1.4rem 1.25rem;
+      transition: background 0.25s;
+    }
+    .info-cell:hover { background: rgba(255,255,255,0.07); }
+    .info-lbl {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--on-dark-light);
+      font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .info-val {
+      font-family: var(--serif);
+      font-size: 1.05rem; color: var(--on-dark); line-height: 1.4;
+    }
+
+    /* ═══════════════════════════════════════════════
+       5. ANA MICHAELA — fundo superfície #F4F6FA
+    ═══════════════════════════════════════════════ */
+    #ana {
+      padding-block: var(--spy);
+      background: var(--surface);
+      position: relative; overflow: hidden;
+    }
+    #ana::before {
+      content: '';
+      position: absolute; top: -40px; right: -60px;
+      width: 350px; height: 350px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,137,255,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .bio-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 6vw, 4.5rem); align-items: center;
+    }
+    @media (min-width: 680px) { .bio-grid { grid-template-columns: 220px 1fr; } }
+
+    /* Avatar */
+    .bio-visual { position: relative; max-width: 220px; margin-inline: auto; }
+    .bio-ring-a, .bio-ring-b {
+      position: absolute; border-radius: 50%; border: 1px solid var(--line); pointer-events: none;
+    }
+    .bio-ring-a { inset: -16px; }
+    .bio-ring-b { inset: -34px; border-color: rgba(17,29,62,0.04); }
+
+    .bio-avatar {
+      width: 100%; aspect-ratio: 1; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-dim) 0%, var(--green-dim) 100%);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1px var(--line), 0 16px 48px rgba(99,137,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; overflow: hidden;
+    }
+    .bio-initials {
+      font-family: var(--serif);
+      font-size: 3rem; font-weight: 300; font-style: italic; color: var(--blue);
+    }
+
+    .bio-badge {
+      position: absolute; bottom: 4px; right: -10px; z-index: 2;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 12px; padding: 0.6rem 0.9rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08); text-align: center;
+    }
+    .badge-n { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--blue); line-height: 1; }
+    .badge-l { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); white-space: nowrap; }
+
+    .bio-text h2 { font-size: clamp(2rem, 5vw, 2.75rem); color: var(--ink); margin-bottom: 0.3rem; }
+    .bio-role { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); font-weight: 500; margin-bottom: 2rem; }
+    .bio-text p { margin-bottom: 1.1rem; }
+    .bio-close { font-family: var(--serif) !important; font-style: italic !important; color: var(--ink) !important; font-size: 1.05rem !important; opacity: 0.85; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+    .chip {
+      font-size: 0.72rem; padding: 0.32rem 0.88rem;
+      border-radius: 60px; border: 1px solid var(--line-md);
+      color: var(--ink-mid); background: var(--white);
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .chip:hover { border-color: rgba(99,137,255,0.4); color: var(--blue); }
+
+    /* ═══════════════════════════════════════════════
+       6. DEPOIMENTO — fundo branco com card interno
+    ═══════════════════════════════════════════════ */
+    #depoimento {
+      padding-block: var(--spy);
+      background: var(--white);
+      position: relative; overflow: hidden;
+    }
+    #depoimento::before {
+      content: '';
+      position: absolute; top: -40px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 250px;
+      background: radial-gradient(ellipse, rgba(99,137,255,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .quote-wrap { max-width: 640px; margin-inline: auto; text-align: center; position: relative; z-index: 1; }
+
+    .quote-mark {
+      margin: 0 auto 2.5rem;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--line-md);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 12px rgba(99,137,255,0.07);
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(2rem, 6vw, 3.5rem);
+      box-shadow: 0 4px 28px rgba(17,29,62,0.06);
+      margin-bottom: 2rem;
+      position: relative; overflow: hidden;
+    }
+    /* Acento superior da quote card */
+    .quote-card::before {
+      content: '';
+      position: absolute; top: 0; left: 15%; right: 15%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--blue), transparent);
+      opacity: 0.35;
+    }
+
+    blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 3.8vw, 1.8rem);
+      font-weight: 300; font-style: italic;
+      color: var(--ink); line-height: 1.58; letter-spacing: -0.01em;
+    }
+
+    .quote-author { display: inline-flex; align-items: center; gap: 0.75rem; }
+    .author-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--blue-dim); border: 1px solid rgba(99,137,255,0.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .author-info { text-align: left; }
+    .author-name { font-size: 0.84rem; font-weight: 500; color: var(--ink); }
+    .author-role { font-size: 0.72rem; color: var(--ink-light); }
+    .quote-note { margin-top: 1.5rem; font-size: 0.7rem; color: var(--ink-light); font-style: italic; }
+
+    /* ═══════════════════════════════════════════════
+       7. CTA FINAL — SEÇÃO ESCURA ★ decisão
+    ═══════════════════════════════════════════════ */
+    #cta {
+      padding-block: var(--spy);
+      background: linear-gradient(160deg, var(--dark) 0%, var(--dark-2) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    /* Glows internos */
+    #cta::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(99,137,255,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #cta::after {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 340px; height: 340px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,238,178,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-wrap {
+      text-align: center;
+      position: relative; z-index: 1;
+      max-width: var(--snug);
+      margin-inline: auto;
+    }
+
+    .cta-eye {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.67rem; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 1.5rem;
+    }
+    .cta-eye svg { opacity: 0.8; }
+
+    .cta-wrap h2 {
+      font-size: clamp(2rem, 6.5vw, 3.5rem);
+      color: var(--on-dark);
+      max-width: 520px; margin-inline: auto;
+      margin-bottom: 1.25rem;
+    }
+    .cta-wrap > p {
+      font-size: clamp(0.95rem, 2.3vw, 1.05rem);
+      color: var(--on-dark-mid);
+      max-width: 420px; margin-inline: auto;
+      margin-bottom: 3rem;
+    }
+
+    .cta-actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .cta-note { font-size: 0.74rem; color: var(--on-dark-light); letter-spacing: 0.05em; }
+
+    /* ═══════════════════════════════════════════════
+       RODAPÉ
+    ═══════════════════════════════════════════════ */
+    footer {
+      padding-block: 2.5rem;
+      background: var(--dark-2);
+      border-top: 1px solid var(--dark-line);
+    }
+    .footer-in {
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+      width: 100%; max-width: var(--max);
+      margin-inline: auto; padding-inline: var(--gx);
+    }
+    .footer-brand { font-family: var(--serif); font-size: 1rem; color: rgba(240,244,255,0.5); }
+    .footer-info { font-size: 0.74rem; color: rgba(240,244,255,0.25); }
+
+    /* ═══════════════════════════════════════════════
+       ACESSIBILIDADE
+    ═══════════════════════════════════════════════ */
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════ -->
+  <nav id="nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <span class="nav-brand">Ana Michaela</span>
+      <a
+        href="https://wa.me/5511972670962?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20tenho%20interesse%20no%20trabalho%20de%20Movimento%2C%20Respira%C3%A7%C3%A3o%20e%20Amplia%C3%A7%C3%A3o%20da%20Consci%C3%AAncia.%20Gostaria%20de%20saber%20mais."
+        class="nav-cta" target="_blank" rel="noopener noreferrer"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a2.2 2.2 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.523 5.83L0 24l6.335-1.505C8.05 23.45 9.99 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 0 1-5.19-1.43l-.372-.22-3.762.894.938-3.658-.242-.375A9.786 9.786 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        Falar com Ana
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════
+       1. HERO — BRANCO / ENTRADA LEVE
+  ══════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="hero-ring" aria-hidden="true"></div>
+    <div class="hero-vline" aria-hidden="true"></div>
+    <div class="w">
+      <div class="hero-content">
+
+        <div class="hero-pill r" aria-hidden="true">
+          <span class="pill-dot"></span>
+          Um trabalho conduzido por Ana Michaela
+        </div>
+
+        <h1 class="r d1">
+          Seu corpo sabe coisas<br>
+          que sua mente ainda<br>
+          não <em>aprendeu a ouvir.</em>
+        </h1>
+
+        <p class="hero-sub r d2">
+          Um trabalho de respiração somática e movimento consciente para quem busca algo mais profundo, mais gentil, mais vivo do que o automático do dia a dia.
+        </p>
+
+        <div class="hero-actions r d3">
+          <a
+            href="https://wa.me/5511972670962?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20tenho%20interesse%20no%20trabalho%20de%20Movimento%2C%20Respira%C3%A7%C3%A3o%20e%20Amplia%C3%A7%C3%A3o%20da%20Consci%C3%AAncia.%20Gostaria%20de%20saber%20mais."
+            class="btn btn-blue" target="_blank" rel="noopener noreferrer"
+            aria-label="Falar com Ana Michaela pelo WhatsApp"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a2.2 2.2 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.523 5.83L0 24l6.335-1.505C8.05 23.45 9.99 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 0 1-5.19-1.43l-.372-.22-3.762.894.938-3.658-.242-.375A9.786 9.786 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+            Quero saber mais
+          </a>
+          <a href="#reconhece" class="btn btn-outline-light" aria-label="Conhecer o trabalho">
+            Conhecer o trabalho
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════
+       2. IDENTIFICAÇÃO — CINZA SUAVE
+  ══════════════════════════════════════════════ -->
+  <section id="reconhece" aria-label="Você se reconhece?">
+    <div class="w">
+      <div class="recog-head">
+        <p class="eyebrow r">Você se reconhece?</p>
+        <h2 class="r d1">Talvez você sinta isso.</h2>
+        <p class="r d2">Algumas experiências que chegam até Ana Michaela antes mesmo de existir palavras para descrevê-las.</p>
+      </div>
+      <div class="pain-grid" role="list">
+        <div class="pain-card r" role="listitem">
+          <span class="pain-num" aria-hidden="true">01</span>
+          <p class="pain-text">Você respira, mas não <em>descansa de verdade.</em> O ar entra, a leveza não vem junto.</p>
+        </div>
+        <div class="pain-card r d1" role="listitem">
+          <span class="pain-num" aria-hidden="true">02</span>
+          <p class="pain-text">Seu corpo carrega um cansaço que não é só físico. São coisas que <em>a mente ainda não conseguiu processar.</em></p>
+        </div>
+        <div class="pain-card r d2" role="listitem">
+          <span class="pain-num" aria-hidden="true">03</span>
+          <p class="pain-text">A sensação de viver no automático. Os dias passam, as coisas acontecem, mas algo <em>dentro de você não foi tocado.</em></p>
+        </div>
+        <div class="pain-card r d3" role="listitem">
+          <span class="pain-num" aria-hidden="true">04</span>
+          <p class="pain-text">Você busca algo mais profundo, mas não sabe exatamente o quê. Sabe apenas que <em>o que existe não basta.</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════
+       3. O TRABALHO — BRANCO
+  ══════════════════════════════════════════════ -->
+  <section id="trabalho" aria-label="O trabalho">
+    <div class="w">
+      <div class="trab-grid">
+
+        <div class="trab-main">
+          <p class="eyebrow r">O trabalho</p>
+          <h2 class="r d1">Movimento, Respiração<br>e Ampliação da Consciência.</h2>
+          <div class="r d2">
+            <p class="trab-lead">Uma prática que convida o corpo a falar e a mente a escutar.</p>
+            <div class="trab-body">
+              <p>Por mais de quatro décadas, Ana Michaela acompanhou pessoas que chegavam sentindo que algo estava faltando, sem saber nomear o quê. O que encontraram neste trabalho não foi uma técnica. Foi um caminho de volta para si mesmas.</p>
+              <p>A respiração somática e o movimento consciente são usados aqui como portais de acesso ao que o corpo guarda: emoções não vividas, padrões antigos, tensões que viraram paisagem. Quando esses registros são tocados com cuidado e presença, algo se move.</p>
+              <p>Não pela força. Pela atenção. Não é preciso ter experiência com terapia, meditação ou qualquer prática anterior. É preciso, apenas, estar disposta a chegar.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="nao-e r d2" aria-label="O que este trabalho não é">
+          <p class="nao-e-title">Este trabalho não é</p>
+          <div class="nao-e-row"><span class="nao-e-word">Yoga</span><span class="nao-e-tag">mas usa o corpo</span></div>
+          <div class="nao-e-row"><span class="nao-e-word">Meditação convencional</span><span class="nao-e-tag">mas aprofunda a presença</span></div>
+          <div class="nao-e-row"><span class="nao-e-word">Terapia clínica</span><span class="nao-e-tag">mas transforma</span></div>
+          <div class="nao-e-row"><span class="nao-e-word">Mais um método</span><span class="nao-e-tag">é uma prática viva</span></div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       4. COMO FUNCIONA — ESCURO ★ ponto de inflexão
+  ══════════════════════════════════════════════ -->
+  <section id="funciona" aria-label="Como funciona na prática">
+    <div class="w">
+      <p class="eyebrow eyebrow--light r">Na prática</p>
+      <h2 class="r d1">Como cada encontro acontece.</h2>
+
+      <div class="steps" role="list">
+        <div class="step r d1" role="listitem">
+          <div class="step-num-wrap" aria-hidden="true"><span class="step-num">1</span></div>
+          <div class="step-body">
+            <h3>Chegada e escuta</h3>
+            <p>O encontro começa com um momento de aterramento. Cada participante é convidada a perceber como chegou, o que o corpo está sentindo e o que a jornada de hoje pode trazer.</p>
+          </div>
+        </div>
+        <div class="step r d2" role="listitem">
+          <div class="step-num-wrap" aria-hidden="true"><span class="step-num">2</span></div>
+          <div class="step-body">
+            <h3>Respiração somática guiada</h3>
+            <p>Ana Michaela conduz um processo de respiração consciente que convida o sistema nervoso a se reorganizar e abre espaço para que o corpo expresse o que carrega, sem precisar de palavras.</p>
+          </div>
+        </div>
+        <div class="step r d3" role="listitem">
+          <div class="step-num-wrap" aria-hidden="true"><span class="step-num">3</span></div>
+          <div class="step-body">
+            <h3>Movimento e integração</h3>
+            <p>O movimento emerge como resposta natural do que foi tocado. Sem coreografia, sem julgamento. O corpo encontra sua própria forma de processar, liberar e integrar.</p>
+          </div>
+        </div>
+        <div class="step r d4" role="listitem">
+          <div class="step-num-wrap" aria-hidden="true"><span class="step-num">4</span></div>
+          <div class="step-body">
+            <h3>Fechamento e partilha</h3>
+            <p>O encontro termina com silêncio e integração. Para quem sentir vontade, uma partilha breve do que foi vivido. O que não precisa ser dito, não precisa ser dito.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-strip r">
+        <div class="info-cell"><p class="info-lbl">Formato</p><p class="info-val">Individual ou grupo pequeno</p></div>
+        <div class="info-cell"><p class="info-lbl">Duração</p><p class="info-val">90 minutos por encontro</p></div>
+        <div class="info-cell"><p class="info-lbl">Modalidade</p><p class="info-val">Presencial, São Paulo</p></div>
+        <div class="info-cell"><p class="info-lbl">Para quem</p><p class="info-val">Adultos em busca de si</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       5. ANA MICHAELA — CINZA SUAVE (retorno ao claro)
+  ══════════════════════════════════════════════ -->
+  <section id="ana" aria-label="Sobre Ana Michaela">
+    <div class="w">
+      <p class="eyebrow r">Quem conduz</p>
+      <div class="bio-grid">
+
+        <div class="bio-visual r">
+          <div class="bio-ring-a" aria-hidden="true"></div>
+          <div class="bio-ring-b" aria-hidden="true"></div>
+          <div class="bio-avatar" aria-label="Foto de Ana Michaela">
+            <span class="bio-initials" aria-hidden="true">AM</span>
+            <!--
+              FOTO REAL: remova o <span> e adicione:
+              <img src="foto-ana.jpg" alt="Ana Michaela"
+                   style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+            -->
+          </div>
+          <div class="bio-badge">
+            <span class="badge-n">40+</span>
+            <span class="badge-l">anos de prática</span>
+          </div>
+        </div>
+
+        <div class="bio-text">
+          <h2 class="r d1">Ana Michaela</h2>
+          <p class="bio-role r d1">Psicoterapeuta Corporal e Transpessoal</p>
+          <p class="r d2">Com mais de 40 anos de caminhada clínica e formativa, Ana Michaela construiu sua prática a partir de uma pergunta simples: o que o corpo sabe que a palavra ainda não alcança?</p>
+          <p class="r d2">Formada em psicoterapia corporal e transpessoal, integrou ao longo das décadas diferentes abordagens somáticas, estudos de consciência e práticas de presença. Seu trabalho é marcado pela escuta profunda, pela delicadeza no contato e pela crença de que cada corpo carrega sua própria sabedoria.</p>
+          <p class="bio-close r d3">Não oferece respostas prontas. Oferece um espaço onde perguntas possam existir com dignidade.</p>
+          <div class="chips r d4">
+            <span class="chip">Psicoterapia Corporal</span>
+            <span class="chip">Psicoterapia Transpessoal</span>
+            <span class="chip">Respiração Somática</span>
+            <span class="chip">Abordagens Somáticas Integradas</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+  <!-- ══════════════════════════════════════════════
+       6. DEPOIMENTO — BRANCO com card em cinza
+  ══════════════════════════════════════════════ -->
+  <section id="depoimento" aria-label="Depoimento">
+    <div class="ws">
+      <div class="quote-wrap">
+
+        <div class="quote-mark r" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round">
+            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+            <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+          </svg>
+        </div>
+
+        <!--
+          DEPOIMENTO REAL: substitua o blockquote e o .quote-author pelo relato real.
+          Remova .quote-note quando tiver depoimento real.
+        -->
+        <div class="quote-card r d1">
+          <blockquote>
+            Eu cheguei sem saber exatamente o que estava buscando. Saí sabendo, ao menos, que tinha encontrado algo.
+          </blockquote>
+        </div>
+
+        <div class="quote-author r d2">
+          <div class="author-dot" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="author-info">
+            <p class="author-name">Participante</p>
+            <p class="author-role">Encontro individual, São Paulo</p>
+          </div>
+        </div>
+
+        <p class="quote-note r d3">Depoimento ilustrativo. Relatos reais serão incluídos em breve.</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       7. CTA FINAL — ESCURO ★ decisão
+  ══════════════════════════════════════════════ -->
+  <section id="cta" aria-label="Convite para conversa">
+    <div class="ws">
+      <div class="cta-wrap r">
+
+        <p class="cta-eye">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          Um convite
+        </p>
+
+        <h2>Se algo aqui tocou em você, esse é um bom sinal.</h2>
+
+        <p>O próximo passo é simples: uma conversa pelo WhatsApp para nos conhecermos, entender onde você está agora e ver se este trabalho faz sentido para este momento da sua vida.</p>
+
+        <div class="cta-actions">
+          <a
+            href="https://wa.me/5511972670962?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20tenho%20interesse%20no%20trabalho%20de%20Movimento%2C%20Respira%C3%A7%C3%A3o%20e%20Amplia%C3%A7%C3%A3o%20da%20Consci%C3%AAncia.%20Gostaria%20de%20saber%20mais."
+            class="btn btn-blue" target="_blank" rel="noopener noreferrer"
+            aria-label="Iniciar conversa com Ana Michaela pelo WhatsApp"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a2.2 2.2 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.523 5.83L0 24l6.335-1.505C8.05 23.45 9.99 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 0 1-5.19-1.43l-.372-.22-3.762.894.938-3.658-.242-.375A9.786 9.786 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+            Conversar com Ana Michaela
+          </a>
+          <a
+            href="https://wa.me/5511972670962?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20tenho%20interesse%20no%20trabalho%20de%20Movimento%2C%20Respira%C3%A7%C3%A3o%20e%20Amplia%C3%A7%C3%A3o%20da%20Consci%C3%AAncia.%20Gostaria%20de%20saber%20mais."
+            class="btn btn-outline-dark" target="_blank" rel="noopener noreferrer"
+          >
+            Tirar uma dúvida primeiro
+          </a>
+          <p class="cta-note">Sem compromisso. Sem pressão. Só uma conversa.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════
+       RODAPÉ — continua no escuro
+  ══════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-in">
+      <span class="footer-brand">Ana Michaela</span>
+      <span class="footer-info">Psicoterapeuta Corporal e Transpessoal, São Paulo, SP.</span>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* Navbar */
+      var nav = document.getElementById('nav');
+      function tick() { nav.classList.toggle('on', window.scrollY > 50); }
+      window.addEventListener('scroll', tick, { passive: true });
+      tick();
+
+      /* Scroll reveal */
+      var els = document.querySelectorAll('.r');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -44px 0px' });
+
+      els.forEach(function (el) { io.observe(el); });
+
+      setTimeout(function () {
+        els.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+        });
+      }, 50);
+
+    })();
+  </script>
+
+</body>
+</html>
